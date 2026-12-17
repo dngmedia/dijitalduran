@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dijital Karne Testi · İşletmenin dijital puanı kaç? | Dijital Duran</title>
+<meta name="description" content="6 soruluk ücretsiz test: Google Haritalar, web sitesi, yorumlar, Instagram, reklam ve iletişim. İşletmenin dijital puanını ve eksiklerini 1 dakikada öğren.">
+<meta name="theme-color" content="#eee9df">
+<script>try{if(localStorage.getItem("dd_theme")==="dark"){document.documentElement.dataset.theme="dark";document.querySelector("meta[name=theme-color]").content="#121212"}}catch(e){}</script>
+<link rel="canonical" href="https://dijitalduran.com/karne.html">
+<meta property="og:type" content="website"><meta property="og:locale" content="tr_TR"><meta property="og:site_name" content="Dijital Duran">
+<meta property="og:title" content="İşletmenin dijital karnesi kaç?"><meta property="og:description" content="6 soru, 1 dakika. Puanını ve eksiklerini hemen gör.">
+<meta property="og:url" content="https://dijitalduran.com/karne.html"><meta property="og:image" content="https://dijitalduran.com/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png"><link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preload" href="fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/base.css">
+<style>
+.kr{min-height:100svh;padding:140px var(--pad) 80px;display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,5vw,90px);align-items:center}
+.kr h1{font-size:clamp(54px,8.4vw,150px);line-height:.86;letter-spacing:-.06em;font-weight:500;margin:24px 0}
+.kr-l p{color:var(--mut);max-width:430px;font-size:17.5px}
+.kr-meta{display:flex;gap:30px;margin-top:34px;font-size:14px;color:var(--mut)}
+.kr-meta b{display:block;color:var(--ink);font-size:30px;letter-spacing:-.04em;font-weight:500}
+.card{position:relative;background:var(--ink);color:var(--bg);border-radius:26px;padding:clamp(26px,3.4vw,48px);min-height:560px;display:flex;flex-direction:column;overflow:hidden}
+.card .top{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--dim);letter-spacing:.1em;text-transform:uppercase}
+.bar{height:2px;background:rgba(127,127,127,.3);margin:18px 0 36px;position:relative;border-radius:2px}
+.bar i{position:absolute;inset:0 auto 0 0;width:0;background:var(--bg);transition:width .7s var(--ez)}
+.stage{position:relative;flex:1}
+.q{position:absolute;inset:0;display:flex;flex-direction:column}
+.q h2{font-size:clamp(28px,2.8vw,42px);letter-spacing:-.04em;line-height:1.05;font-weight:500;margin-bottom:28px}
+.opts{display:grid;gap:10px}
+.opt{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:16px;padding:18px 20px;border-radius:14px;box-shadow:inset 0 0 0 1px rgba(127,127,127,.35);font-size:17px;transition:background .3s,color .3s,box-shadow .3s,transform .4s var(--eo)}
+.opt:hover{box-shadow:inset 0 0 0 1px var(--bg);transform:translateX(6px)}
+.opt:focus-visible{outline:2px solid var(--bg);outline-offset:2px}
+.opt kbd{font:500 12px var(--sans);width:26px;height:26px;border-radius:7px;display:grid;place-items:center;box-shadow:inset 0 0 0 1px rgba(127,127,127,.45);color:var(--dim);flex:none}
+.opt.pick{background:var(--bg);color:var(--ink)}
+.opt.pick kbd{color:var(--ink)}
+.start{flex:1;display:flex;flex-direction:column;justify-content:center;gap:26px}
+.start h2{font-size:clamp(30px,3vw,48px);letter-spacing:-.045em;line-height:1.02;font-weight:500}
+.start ul{list-style:none;display:grid;gap:8px;color:var(--dim)}
+.start li::before{content:"— "}
+.card .btn{background:var(--bg);color:var(--ink);border:0;cursor:pointer;font-family:var(--sans);align-self:flex-start}
+.card .btn .ar{background:var(--ink);color:var(--bg)}
+.back{all:unset;cursor:pointer;font-size:14px;color:var(--dim);margin-top:auto;padding-top:20px;align-self:flex-start}
+.back:hover{color:var(--bg)}
+.back[hidden],.stage[hidden],.start[hidden]{display:none!important}
+.res{display:none;flex:1;flex-direction:column}
+.res.on{display:flex}
+.score{display:flex;align-items:center;gap:28px;margin-bottom:24px}
+.gauge{width:150px;height:150px;flex:none;position:relative}
+.gauge svg{width:100%;height:100%;transform:rotate(-90deg)}
+.gauge circle{fill:none;stroke-width:9}
+.gauge .bg{stroke:rgba(127,127,127,.25)}
+.gauge .fg{stroke:var(--bg);stroke-linecap:round;stroke-dasharray:408;stroke-dashoffset:408}
+.gauge b{position:absolute;inset:0;display:grid;place-items:center;font-size:48px;letter-spacing:-.05em;font-weight:500}
+.gauge b small{font-size:14px;color:var(--dim);letter-spacing:0;position:absolute;bottom:38px}
+.grade{font-family:var(--serif);font-style:italic;font-size:clamp(40px,4vw,60px);line-height:1}
+.score p{color:var(--dim);margin-top:8px;font-size:15.5px}
+.recs{list-style:none;display:grid;gap:0;margin-bottom:26px}
+.recs li{display:grid;grid-template-columns:28px 1fr;gap:10px;padding:13px 0;border-top:1px solid rgba(127,127,127,.25);font-size:15.5px}
+.recs li b{display:block;font-weight:500;margin-bottom:2px}
+.recs li span{color:var(--dim)}
+.recs li i{font-style:normal;color:var(--dim);font-family:var(--serif);font-size:20px;line-height:1.1}
+.res-a{display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin-top:auto}
+.again{all:unset;cursor:pointer;color:var(--dim);font-size:14.5px}
+.again:hover{color:var(--bg)}
+.disc{font-size:12.5px;color:var(--dim);margin-top:16px}
+@media(max-width:900px){.kr{grid-template-columns:1fr;padding-top:120px}.card{min-height:600px}.score{gap:18px;flex-wrap:wrap}.grade{font-size:38px}.gauge{width:120px;height:120px}.gauge b{font-size:38px}.gauge b small{bottom:28px}}
+</style>
+</head>
+<body class="no-js">
+<script>document.body.classList.remove('no-js')</script>
+<div class="pt" id="pt"><span><b>Dijital karne</b></span></div>
+<div class="cur" id="cur"><div class="dot"></div></div>
+<div class="cur-l" id="curL">İncele</div>
+<nav class="nav">
+  <a href="index.html" class="logo" data-label="Dijital Duran"><i></i>Dijital Duran</a>
+  <ul><li><a class="roll" href="index.html#isler" data-label="İşler"><span>İşler</span><span>İşler</span></a></li><li><a class="roll" href="index.html#paket" data-label="Paket"><span>Paket oluştur</span><span>Paket oluştur</span></a></li><li><a class="roll" href="rehber/index.html" data-label="Rehber"><span>Rehber</span><span>Rehber</span></a></li></ul>
+  <a href="index.html#iletisim" class="cta" data-mag=".25" data-label="İletişim">Proje başlat</a>
+</nav>
+
+<main class="kr">
+  <div class="kr-l">
+    <div class="lbl">Ücretsiz test</div>
+    <h1 data-rv><span class="rv"><span>Dijital</span></span><span class="rv"><span><em>karnen</em> kaç?</span></span></h1>
+    <p>6 kısa soruyla işletmenin internetteki durumuna bakalım. Sonunda 100 üzerinden puanını ve önce neyi düzeltmen gerektiğini göreceksin.</p>
+    <div class="kr-meta"><div><b>6</b>soru</div><div><b>1 dk</b>sürer</div><div><b>0 ₺</b>ücretsiz</div></div>
+  </div>
+  <div class="card" id="card" aria-live="polite">
+    <div class="top"><span id="qn">Hazır mısın?</span><span id="qp">0 / 6</span></div>
+    <div class="bar"><i id="bar"></i></div>
+    <div class="start" id="start">
+      <h2>Müşterin seni internette bulabiliyor mu?</h2>
+      <ul><li>Google Haritalar ve yorumlar</li><li>Web sitesi</li><li>Instagram ve reklam</li><li>Müşterinin sana ulaşması</li></ul>
+      <button class="btn" id="go" type="button" data-mag=".15">Teste başla<span class="ar"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M1 6h10M6.5 1.5 11 6l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><svg width="12" height="12" viewBox="0 0 12 12"><path d="M1 6h10M6.5 1.5 11 6l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span></button>
+    </div>
+    <div class="stage" id="stage" hidden></div>
+    <button class="back" id="back" type="button" hidden>← Önceki soru</button>
+    <div class="res" id="res">
+      <div class="score"><div class="gauge"><svg viewBox="0 0 150 150"><circle class="bg" cx="75" cy="75" r="65"/><circle class="fg" id="arc" cx="75" cy="75" r="65"/></svg><b><span id="sc">0</span><small>/ 100</small></b></div><div><div class="grade" id="grade"></div><p id="gtext"></p></div></div>
+      <ul class="recs" id="recs"></ul>
+      <div class="res-a"><a class="btn" id="send" href="#" target="_blank" rel="noopener">Sonucumu gönder, analiz iste<span class="ar"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M1 6h10M6.5 1.5 11 6l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><svg width="12" height="12" viewBox="0 0 12 12"><path d="M1 6h10M6.5 1.5 11 6l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span></a><button class="again" id="again" type="button">Testi tekrar çöz</button></div>
+      <p class="disc">Bu test genel bir ön kontroldür. İşletmene özel, ayrıntılı analizi ücretsiz yapıyoruz.</p>
+    </div>
+  </div>
+</main>
+
+<div class="dark">
+<footer>
+  <div class="ft">
+    <div><h4>Dijital Duran</h4><span style="color:var(--dim)">Bursa'daki işletmeler için web, reklam, sosyal medya, video ve yazılım.</span></div>
+    <div><h4>İletişim</h4><a class="ul" href="tel:+905072065717">0507 206 57 17</a><a class="ul" href="https://wa.me/905072065717" target="_blank" rel="noopener">WhatsApp</a><a class="ul" href="https://www.instagram.com/dijitalduran" target="_blank" rel="noopener">Instagram</a></div>
+    <div><h4>Adres</h4><a class="ul" href="https://maps.google.com/maps?cid=11547643536061337499" target="_blank" rel="noopener">23 Nisan Mah. 265. Sk. No: 11B<br>Nilüfer / Bursa</a></div>
+    <div><h4>Saatler</h4><span>Her gün 09:00 – 21:00</span></div>
+  </div>
+  <div class="wm" id="wm"><img class="wm-logo" src="img/logo.webp" alt="Dijital Duran logo" width="300" height="300" loading="lazy"><span>Dijital</span><span>Duran</span></div>
+  <div class="copy"><span>© <span id="yr"></span> Dijital Duran</span><a class="ul" href="index.html" data-label="Dijital Duran">Ana sayfa</a></div>
+</footer>
+</div>
+<a class="wa" id="wa" href="https://wa.me/905072065717?text=Merhaba%20Duran%2C%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .3-3.4-.7-2.9-1.2-4.7-4.2-4.9-4.4-.1-.2-1.2-1.6-1.2-3s.7-2.2 1-2.5c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg></a>
+<script src="js/gsap.min.js"></script>
+<script src="js/ScrollTrigger.min.js"></script>
+<script src="js/lenis.min.js"></script>
+<script src="js/site.js"></script>
+<script>
+(()=>{
+const $=s=>document.querySelector(s);
+const G=!!(window.DD&&window.DD.ok);
+const Q=[
+ {t:'İşletmen Google Haritalar\'da çıkıyor mu?',k:'Google Haritalar',o:[['Evet, profilim güncel ve fotoğraflı',20],['Var ama pek ilgilenmiyorum',10],['Yok ya da bilmiyorum',0]],r:'Google İşletme profilini kur ya da güncelle: saatler, fotoğraflar, hizmetler. Yakındaki müşteri seni ilk burada görüyor.'},
+ {t:'Web siten var mı?',k:'Web sitesi',o:[['Var, telefonda da hızlı ve düzgün',20],['Var ama eski ya da yavaş',10],['Yok',0]],r:'Mobilde hızlı açılan, ne yaptığını ve nasıl ulaşılacağını net gösteren bir site, Instagram\'ı olmayan ya da Google\'dan gelen müşteriyi yakalar.'},
+ {t:'Google yorumlarına cevap veriyor musun?',k:'Yorumlar',o:[['Hepsine cevap veriyorum',15],['Ara sıra',8],['Hayır / yorumum çok az',0]],r:'Memnun müşterilerinden yorum iste ve her yoruma kısa bir cevap yaz. Yeni müşteri karar verirken yorumlara bakıyor.'},
+ {t:'Instagram\'a ne sıklıkla paylaşım yapıyorsun?',k:'Instagram',o:[['Haftada 3 ve üzeri',15],['Ayda birkaç kez',8],['Neredeyse hiç',0]],r:'Düzenli bir içerik planı yap: haftada birkaç Reels ve hikâye. Düzensiz hesap, kapalı dükkân gibi görünüyor.'},
+ {t:'Reklam veriyor musun?',k:'Reklam',o:[['Düzenli veriyorum, sonuçlarını takip ediyorum',15],['Ara sıra "öne çıkar" butonuna basıyorum',7],['Hiç vermedim',0]],r:'"Öne çıkar" yerine hedefi belli (mesaj, arama, randevu) kampanyalar kur ve sonuçları haftalık takip et.'},
+ {t:'Müşteri sana nasıl ulaşıyor?',k:'İletişim',o:[['WhatsApp ya da online randevu, tek tıkla',15],['Sadece telefonla',7],['Bazen ulaşamıyorlar',0]],r:'Her yere tek tıkla WhatsApp ve randevu bağlantısı koy. Ulaşmak zorlaştıkça müşteri rakibe gidiyor.'}];
+let i=0; const ans=[];
+const stage=$('#stage'),bar=$('#bar');
+function setTop(){ $('#qn').textContent=i<Q.length?`Soru ${i+1}`:'Sonuç'; $('#qp').textContent=`${Math.min(i,Q.length)} / ${Q.length}`; bar.style.width=(Math.min(i,Q.length)/Q.length*100)+'%'; $('#back').hidden=!(i>0&&i<Q.length)}
+function q(dir=1){
+  setTop();
+  if(i>=Q.length){return result()}
+  const d=Q[i],el=document.createElement('div');el.className='q';
+  const h=document.createElement('h2');h.textContent=d.t;el.appendChild(h);
+  const box=document.createElement('div');box.className='opts';
+  d.o.forEach(([txt,pt],j)=>{const b=document.createElement('button');b.type='button';b.className='opt'+(ans[i]===j?' pick':'');b.innerHTML=`<kbd>${'ABC'[j]}</kbd><span></span>`;b.querySelector('span').textContent=txt;b.onclick=()=>pick(j,b);box.appendChild(b)});
+  el.appendChild(box);
+  const old=stage.querySelector('.q');stage.appendChild(el);
+  if(G){ if(old)gsap.to(old,{x:-60*dir,opacity:0,duration:.45,ease:'expo.in',onComplete:()=>old.remove()});
+    gsap.from(el.querySelector('h2'),{x:80*dir,opacity:0,duration:.8,delay:old?.25:0,ease:'expo.out'});
+    gsap.from(el.querySelectorAll('.opt'),{y:24,opacity:0,duration:.7,stagger:.07,delay:old?.35:.1,ease:'expo.out'});
+  } else if(old) old.remove();
+  setTimeout(()=>{const f=el.querySelector('.opt');f&&f.focus({preventScroll:true})},G?600:0);
+}
+function pick(j,b){ans[i]=j;b.parentElement.querySelectorAll('.opt').forEach(o=>o.classList.remove('pick'));b.classList.add('pick');
+  if(G)gsap.fromTo(b,{scale:.97},{scale:1,duration:.5,ease:'back.out(3)'});
+  setTimeout(()=>{i++;q(1)},G?380:120)}
+function result(){
+  stage.hidden=true;$('#back').hidden=true;
+  const total=ans.reduce((s,a,k)=>s+Q[k].o[a][1],0);
+  const [g,tx]=total>=80?['Çok iyi','Temelin sağlam. Şimdi büyütme zamanı.']:total>=55?['İyi','Doğru yoldasın ama kaçırdığın müşteriler var.']:total>=30?['Geliştirilmeli','Müşterilerin bir kısmı seni bulamıyor.']:['Acil','İnternette neredeyse görünmüyorsun.'];
+  $('#grade').textContent=g;$('#gtext').textContent=tx;
+  const weak=Q.map((d,k)=>({d,lost:d.o[0][1]-d.o[ans[k]][1]})).filter(x=>x.lost>0).sort((a,b)=>b.lost-a.lost).slice(0,3);
+  const ul=$('#recs');ul.innerHTML='';
+  (weak.length?weak:[{d:{k:'Harika',r:'Her başlıkta iyi durumdasın. Reklam ve içerikle büyümeye odaklanabiliriz.'}}]).forEach((w,n)=>{const li=document.createElement('li');li.innerHTML=`<i>0${n+1}</i><div><b></b><span></span></div>`;li.querySelector('b').textContent=w.d.k;li.querySelector('span').textContent=w.d.r;ul.appendChild(li)});
+  const msg=`Merhaba Duran, sitenizdeki dijital karne testini çözdüm.%0APuanım: ${total}/100 (${encodeURIComponent(g)})%0AEksikler: ${encodeURIComponent(weak.map(w=>w.d.k).join(', ')||'yok')}%0AÜcretsiz analiz istiyorum.`;
+  $('#send').href='https://wa.me/905072065717?text='+msg;
+  const r=$('#res');r.classList.add('on');
+  const arc=$('#arc'),C=2*Math.PI*65;arc.style.strokeDasharray=C;
+  if(G){const o={v:0};gsap.set(arc,{strokeDashoffset:C});gsap.to(o,{v:total,duration:1.6,ease:'power3.out',onUpdate:()=>{$('#sc').textContent=Math.round(o.v);arc.style.strokeDashoffset=C*(1-o.v/100)}});
+    gsap.from('.grade,.score p',{y:20,opacity:0,duration:.9,stagger:.1,delay:.4,ease:'expo.out'});gsap.from('.recs li',{y:24,opacity:0,duration:.8,stagger:.1,delay:.7,ease:'expo.out'});gsap.from('.res-a,.disc',{opacity:0,duration:.8,delay:1.1})}
+  else{$('#sc').textContent=total;arc.style.strokeDashoffset=C*(1-total/100)}
+}
+$('#go').onclick=()=>{$('#start').hidden=true;$('#start').style.display='none';stage.hidden=false;q(1)};
+$('#back').onclick=()=>{if(i>0){i--;q(-1)}};
+$('#again').onclick=()=>{ans.length=0;i=0;$('#res').classList.remove('on');stage.hidden=false;stage.innerHTML='';q(1)};
+addEventListener('keydown',e=>{if(stage.hidden||i>=Q.length)return;const j='abc'.indexOf(e.key.toLowerCase());if(j<0||e.target.tagName==='INPUT')return;const b=stage.querySelectorAll('.q:last-child .opt')[j];b&&b.click()});
+setTop();
+})();
+</script>
+</body>
+</html>

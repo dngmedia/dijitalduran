@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://dijitalduran.com/sitemap.xml
