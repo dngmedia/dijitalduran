@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://dijitalduran.com/sitemap.xml
+Sitemap: https://dngmedia.github.io/dijitalduran/sitemap.xml
