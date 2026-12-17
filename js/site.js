@@ -86,3 +86,17 @@ if(matchMedia('(hover:hover)').matches){
 }
 addEventListener('load',()=>ScrollTrigger.refresh());
 })();
+/* mobile menu */
+(()=>{const nav=document.querySelector('.nav');if(!nav)return;const wrap=nav.querySelector('.nav-r')||nav;
+  const lg=nav.querySelector('.logo');const pre=(lg&&lg.getAttribute('href')||'index.html').replace(/index\.html.*$/,'');
+  const L=[['index.html','Ana sayfa'],['index.html#isler','İşler'],['hizmetler/index.html','Hizmetler'],['rehber/index.html','Rehber'],['karne.html','Karne testi'],['index.html#iletisim','İletişim']];
+  const S=[['bursa-web-tasarim','Web tasarım'],['web-sitesi-fiyatlari','Fiyatlar'],['sosyal-medya-yonetimi-bursa','Sosyal medya'],['reklam-yonetimi-bursa','Reklam'],['google-haritalar-seo-bursa','Google & SEO'],['video-cekim-bursa','Video']];
+  const b=document.createElement('button');b.className='mb';b.type='button';b.setAttribute('aria-label','Menüyü aç');b.setAttribute('aria-expanded','false');b.innerHTML='<i></i><i></i>';wrap.appendChild(b);
+  const m=document.createElement('div');m.className='mm';m.setAttribute('aria-hidden','true');
+  m.innerHTML='<nav>'+L.map(([h,t])=>`<a href="${pre}${h}">${t}</a>`).join('')+'</nav><div class="mm-s">'+S.map(([h,t])=>`<a href="${pre}hizmetler/${h}.html">${t}</a>`).join('')+'</div><a class="mm-wa" href="https://wa.me/905072065717?text=Merhaba%20Duran%2C%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">WhatsApp\'tan yaz</a>';
+  document.body.appendChild(m);
+  const set=o=>{m.classList.toggle('on',o);b.classList.toggle('on',o);b.setAttribute('aria-expanded',o);m.setAttribute('aria-hidden',!o);document.documentElement.style.overflow=o?'hidden':'';try{window.DD&&window.DD.lenis&&(o?window.DD.lenis.stop():window.DD.lenis.start())}catch(e){}};
+  b.addEventListener('click',()=>set(!m.classList.contains('on')));
+  m.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
+  addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});
+})();
