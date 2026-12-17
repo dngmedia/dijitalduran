@@ -72,3 +72,7 @@ html[data-theme=dark] .rg a,html[data-theme=dark] .steps div,html[data-theme=dar
 .rc-cta{background:var(--ink);color:var(--bg)}
 .rc-cta .rc-b small,.rc-cta .rc-b p{color:var(--dim)}
 .rc-cta h3{font-size:30px!important}
+.refmini{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:8px;margin:8px 0 26px}
+.refmini div{background:var(--bg2);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:3px}
+.refmini b{font-size:17px;letter-spacing:-.03em}
+.refmini span{font-size:13.5px;color:var(--mut);line-height:1.4}
