@@ -88,7 +88,7 @@ addEventListener('load',()=>ScrollTrigger.refresh());
 })();
 /* mobile menu */
 (()=>{const nav=document.querySelector('.nav');if(!nav)return;const wrap=nav.querySelector('.nav-r')||nav;
-  const lg=nav.querySelector('.logo');const pre=(lg&&lg.getAttribute('href')||'index.html').replace(/index\.html.*$/,'');
+  const lg=nav.querySelector('.logo');const ss=document.querySelector('script[src$="js/site.js"]');const pre=ss?ss.getAttribute('src').replace(/js\/site\.js$/,''):'';
   const L=[['index.html','Ana sayfa'],['index.html#isler','İşler'],['hizmetler/index.html','Hizmetler'],['rehber/index.html','Rehber'],['karne.html','Karne testi'],['index.html#iletisim','İletişim']];
   const S=[['bursa-web-tasarim','Web tasarım'],['web-sitesi-fiyatlari','Fiyatlar'],['sosyal-medya-yonetimi-bursa','Sosyal medya'],['reklam-yonetimi-bursa','Reklam'],['google-haritalar-seo-bursa','Google & SEO'],['video-cekim-bursa','Video']];
   const b=document.createElement('button');b.className='mb';b.type='button';b.setAttribute('aria-label','Menüyü aç');b.setAttribute('aria-expanded','false');b.innerHTML='<i></i><i></i>';wrap.appendChild(b);
@@ -99,4 +99,13 @@ addEventListener('load',()=>ScrollTrigger.refresh());
   b.addEventListener('click',()=>set(!m.classList.contains('on')));
   m.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
   addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});
+})();
+/* brand logo in header (outside blended nav so colors stay true) */
+(()=>{const nav=document.querySelector('.nav');const lg=nav&&nav.querySelector('.logo');if(!lg)return;
+  const ss=document.querySelector('script[src$="js/site.js"]');const pre=ss?ss.getAttribute('src').replace(/js\/site\.js$/,''):'';
+  const a=document.createElement('a');a.className='nlogo';a.href=pre+'index.html';a.setAttribute('aria-label','Dijital Duran ana sayfa');
+  a.innerHTML=`<img src="${pre}img/logo.webp" alt="Dijital Duran logo" width="40" height="40">`;document.body.appendChild(a);
+  lg.classList.add('has-img');
+  const pos=()=>{const r=lg.getBoundingClientRect();a.style.top=(r.top+r.height/2-20)+'px';a.style.left=r.left+'px'};
+  pos();addEventListener('resize',pos);addEventListener('load',pos);if(document.fonts)document.fonts.ready.then(pos);
 })();
