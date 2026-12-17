@@ -89,7 +89,7 @@ addEventListener('load',()=>ScrollTrigger.refresh());
 /* mobile menu */
 (()=>{const nav=document.querySelector('.nav');if(!nav)return;const wrap=nav.querySelector('.nav-r')||nav;
   const lg=nav.querySelector('.logo');const ss=document.querySelector('script[src$="js/site.js"]');const pre=ss?ss.getAttribute('src').replace(/js\/site\.js$/,''):'';
-  const L=[['index.html','Ana sayfa'],['index.html#isler','İşler'],['hizmetler/index.html','Hizmetler'],['rehber/index.html','Rehber'],['karne.html','Karne testi'],['index.html#iletisim','İletişim']];
+  const L=[['index.html','Ana sayfa'],['index.html#isler','İşler'],['index.html#referanslar','Referanslar'],['hizmetler/index.html','Hizmetler'],['rehber/index.html','Rehber'],['karne.html','Karne testi'],['index.html#iletisim','İletişim']];
   const S=[['bursa-web-tasarim','Web tasarım'],['web-sitesi-fiyatlari','Fiyatlar'],['sosyal-medya-yonetimi-bursa','Sosyal medya'],['reklam-yonetimi-bursa','Reklam'],['google-haritalar-seo-bursa','Google & SEO'],['video-cekim-bursa','Video']];
   const b=document.createElement('button');b.className='mb';b.type='button';b.setAttribute('aria-label','Menüyü aç');b.setAttribute('aria-expanded','false');b.innerHTML='<i></i><i></i>';wrap.appendChild(b);
   const m=document.createElement('div');m.className='mm';m.setAttribute('aria-hidden','true');
