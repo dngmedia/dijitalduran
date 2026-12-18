@@ -104,7 +104,7 @@ addEventListener('load',()=>ScrollTrigger.refresh());
 (()=>{const nav=document.querySelector('.nav');const lg=nav&&nav.querySelector('.logo');if(!lg)return;
   const ss=document.querySelector('script[src$="js/site.js"]');const pre=ss?ss.getAttribute('src').replace(/js\/site\.js$/,''):'';
   const a=document.createElement('a');a.className='nlogo';a.href=pre+'index.html';a.setAttribute('aria-label','Dijital Duran ana sayfa');
-  a.innerHTML=`<img src="${pre}img/logo.webp" alt="Dijital Duran logo" width="40" height="40">`;document.body.appendChild(a);
+  a.innerHTML=`<img src="${pre}img/logo-160.webp" alt="Dijital Duran logo" width="40" height="40">`;document.body.appendChild(a);
   lg.classList.add('has-img');
   const pos=()=>{const r=lg.getBoundingClientRect();a.style.top=(r.top+r.height/2-20)+'px';a.style.left=r.left+'px'};
   pos();addEventListener('resize',pos);addEventListener('load',pos);if(document.fonts)document.fonts.ready.then(pos);
