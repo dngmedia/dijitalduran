@@ -109,3 +109,23 @@ addEventListener('load',()=>ScrollTrigger.refresh());
   const pos=()=>{const r=lg.getBoundingClientRect();a.style.top=(r.top+r.height/2-20)+'px';a.style.left=r.left+'px'};
   pos();addEventListener('resize',pos);addEventListener('load',pos);if(document.fonts)document.fonts.ready.then(pos);
 })();
+/* İletişim: nav popover (masaüstü) + mobil menüye arama butonu */
+(()=>{const nav=document.querySelector('.nav');const ul=nav&&nav.querySelector('ul');if(!ul)return;
+  const TEL='+905072065717',TELT='0507 206 57 17',WA='https://wa.me/905072065717?text=Merhaba%20Duran%2C%20bilgi%20almak%20istiyorum.',MAP='https://maps.google.com/maps?cid=11547643536061337499',IG='https://www.instagram.com/dijitalduran';
+  const ic={tel:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg>',wa:'<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2m5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.7-.1 1.3"/></svg>',map:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',ig:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>'};
+  const li=document.createElement('li');li.innerHTML='<a class="roll" href="#iletisim-menu" aria-haspopup="true" aria-expanded="false" data-label="İletişim"><span>İletişim</span><span>İletişim</span></a>';ul.appendChild(li);
+  const a=li.querySelector('a');
+  const p=document.createElement('div');p.className='ctp';p.setAttribute('role','dialog');p.setAttribute('aria-label','İletişim');
+  p.innerHTML=`<b>Hemen ulaş</b><small>Her gün 09:00 – 21:00</small>
+  <a class="ctp-i ctp-wa" href="${WA}" target="_blank" rel="noopener">${ic.wa}<span>WhatsApp'tan yaz<em>Genelde birkaç dakikada dönüyoruz</em></span></a>
+  <a class="ctp-i" href="tel:${TEL}">${ic.tel}<span>Ara<em>${TELT}</em></span></a>
+  <a class="ctp-i" href="${MAP}" target="_blank" rel="noopener">${ic.map}<span>Yol tarifi<em>23 Nisan Mah. 265. Sk. 11B, Nilüfer</em></span></a>
+  <a class="ctp-i" href="${IG}" target="_blank" rel="noopener">${ic.ig}<span>Instagram<em>@dijitalduran</em></span></a>`;
+  document.body.appendChild(p);
+  const pos=()=>{const r=a.getBoundingClientRect();const w=Math.min(320,innerWidth-24);p.style.width=w+'px';p.style.top=(r.bottom+14)+'px';p.style.left=Math.max(12,Math.min(r.left+r.width/2-w/2,innerWidth-w-12))+'px'};
+  const set=o=>{p.classList.toggle('on',o);a.setAttribute('aria-expanded',o);if(o)pos()};
+  a.addEventListener('click',e=>{e.preventDefault();set(!p.classList.contains('on'))});
+  document.addEventListener('click',e=>{if(p.classList.contains('on')&&!p.contains(e.target)&&!a.contains(e.target))set(false)});
+  addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});addEventListener('resize',()=>p.classList.contains('on')&&pos());addEventListener('scroll',()=>p.classList.contains('on')&&set(false),{passive:true});
+  const mm=document.querySelector('.mm');if(mm&&!mm.querySelector('.mm-call')){const c=document.createElement('a');c.className='mm-call';c.href='tel:'+TEL;c.innerHTML=ic.tel+'<span>Ara · '+TELT+'</span>';const w=mm.querySelector('.mm-wa');if(w)w.before(c);else mm.appendChild(c)}
+})();
